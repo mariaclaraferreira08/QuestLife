@@ -4,6 +4,34 @@ import authService from "./authService"
 const LEGACY_KEY = "habits"
 const MIGRATION_KEY = "questlife_legacy_migrations"
 
+function getDateKey(date = new Date()) {
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, "0")
+    const day = String(date.getDate()).padStart(2, "0")
+
+    return `${year}-${month}-${day}`
+}
+
+function getHistoricalFailedDates(habit) {
+    const failedDates = Array.isArray(habit.failedDates)
+        ? [...habit.failedDates]
+        : []
+
+    if (habit.failedAt) {
+        const failedAt = new Date(habit.failedAt)
+
+        if (!Number.isNaN(failedAt.getTime())) {
+            const failedDate = getDateKey(failedAt)
+
+            if (!failedDates.includes(failedDate)) {
+                failedDates.push(failedDate)
+            }
+        }
+    }
+
+    return failedDates
+}
+
 function getHabitsKey() {
     return authService.getUserStorageKey("habits")
 }
@@ -154,6 +182,8 @@ const habitService = {
             failedAt:
                 habit.failedAt ||
                 null,
+            failedDates:
+                getHistoricalFailedDates(habit),
             createdAt:
                 habit.createdAt ||
                 new Date()
@@ -303,24 +333,29 @@ const habitService = {
     },
 
     isFailedToday(habit) {
-        if (
-            !habit ||
-            !habit.failed
-        ) {
+        if (!habit) {
             return false
         }
 
-        if (
-            !habit.failedAt
-        ) {
+        const today = getDateKey()
+        const failedDates =
+            Array.isArray(habit.failedDates)
+                ? habit.failedDates
+                : []
+
+        if (failedDates.includes(today)) {
+            return true
+        }
+
+        if (!habit.failedAt) {
             return false
         }
 
-        return this.isSameDay(
-            new Date(
-                habit.failedAt
-            ),
-            new Date()
+        const failedAt = new Date(habit.failedAt)
+
+        return (
+            !Number.isNaN(failedAt.getTime()) &&
+            this.isSameDay(failedAt, new Date())
         )
     },
 
@@ -717,8 +752,7 @@ const habitService = {
                         newBestStreak,
                     lastCompletedAt:
                         now,
-                    failed: false,
-                    failedAt: null
+                    failed: false
                 }
             )
 
@@ -784,6 +818,15 @@ const habitService = {
             }
         }
 
+        const now = new Date()
+        const today = getDateKey(now)
+        const failedDates =
+            getHistoricalFailedDates(habit)
+
+        if (!failedDates.includes(today)) {
+            failedDates.push(today)
+        }
+
         const updatedHabit =
             this.updateHabit(
                 habitId,
@@ -794,8 +837,8 @@ const habitService = {
                     streak: 0,
                     failed: true,
                     failedAt:
-                        new Date()
-                            .toISOString()
+                        now.toISOString(),
+                    failedDates
                 }
             )
 

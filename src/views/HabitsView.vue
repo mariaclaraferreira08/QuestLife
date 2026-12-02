@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from "vue"
+import AppIcon from "../components/AppIcon.vue"
 import HabitForm from "../components/habits/HabitForm.vue"
 import HabitCard from "../components/habits/HabitCard.vue"
 import HabitFilters from "../components/habits/HabitFilters.vue"
@@ -29,21 +30,6 @@ const feedback = ref({
  * =========================
  */
 
-function isCompletedToday(habit) {
-    if (!habit.lastCompletedAt) {
-        return false
-    }
-
-    const completed = new Date(habit.lastCompletedAt)
-    const today = new Date()
-
-    return (
-        completed.getFullYear() === today.getFullYear() &&
-        completed.getMonth() === today.getMonth() &&
-        completed.getDate() === today.getDate()
-    )
-}
-
 const filteredHabits = computed(() => {
     let result = [
         ...habits.value
@@ -58,20 +44,20 @@ const filteredHabits = computed(() => {
     if (filters.value.status === "pending") {
         result = result.filter(habit =>
             habitService.isScheduledForToday(habit.id) &&
-            !isCompletedToday(habit) &&
-            !habit.failed
+            !habitService.isCompletedToday(habit) &&
+            !habitService.isFailedToday(habit)
         )
     }
 
     if (filters.value.status === "completed") {
         result = result.filter(habit =>
-            isCompletedToday(habit)
+            habitService.isCompletedToday(habit)
         )
     }
 
     if (filters.value.status === "failed") {
         result = result.filter(habit =>
-            habit.failed
+            habitService.isFailedToday(habit)
         )
     }
 
@@ -331,7 +317,8 @@ onMounted(() => {
                 class="new-habit-button"
                 @click="showForm = true"
             >
-                + NOVO HÁBITO
+                <AppIcon name="plus" :size="15" />
+                NOVO HÁBITO
             </button>
         </header>
 
@@ -341,11 +328,16 @@ onMounted(() => {
             :class="feedback.type"
         >
             <div class="feedback-icon">
-                <span v-if="feedback.type === 'success'">✓</span>
-                <span v-else-if="feedback.type === 'warning'">!</span>
-                <span v-else-if="feedback.type === 'error'">×</span>
-                <span v-else-if="feedback.type === 'special'">✦</span>
-                <span v-else>i</span>
+                <AppIcon
+                    :name="{
+                        success: 'checkCircle',
+                        warning: 'warning',
+                        error: 'xCircle',
+                        special: 'sparkle',
+                        info: 'info'
+                    }[feedback.type] || 'info'"
+                    :size="18"
+                />
             </div>
 
             <div class="feedback-content">
@@ -355,10 +347,11 @@ onMounted(() => {
 
             <button
                 type="button"
+                aria-label="Fechar mensagem"
                 class="feedback-close"
                 @click="closeFeedback"
             >
-                ×
+                <AppIcon name="close" :size="16" />
             </button>
         </div>
 
@@ -372,7 +365,9 @@ onMounted(() => {
             v-else-if="habits.length === 0"
             class="empty-state"
         >
-            <span class="empty-icon">🔥</span>
+            <span class="empty-icon">
+                <AppIcon name="flame" :size="38" />
+            </span>
             <h2>Nenhum hábito criado</h2>
 
             <p>
