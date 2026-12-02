@@ -106,7 +106,7 @@ function toggleSidebar() {
     color: #526176;
     border-top:
         1px solid #202c3f;
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: 0.5px;
 }
 

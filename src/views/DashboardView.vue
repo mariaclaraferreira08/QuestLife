@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from "vue"
+import AppIcon from "../components/AppIcon.vue"
 import DashboardHero from "../components/dashboard/DashboardHero.vue"
 import ActiveQuests from "../components/dashboard/ActiveQuests.vue"
 import DashboardCharacter from "../components/dashboard/DashboardCharacterCard.vue"
@@ -66,27 +67,6 @@ const completedDailiesToday = computed(() =>
     )
 )
 
-function isHabitCompletedToday(habit) {
-    if (!habit.lastCompletedAt) {
-        return false
-    }
-
-    const completedDate =
-        new Date(habit.lastCompletedAt)
-
-    const today =
-        new Date()
-
-    return (
-        completedDate.getFullYear() ===
-            today.getFullYear() &&
-        completedDate.getMonth() ===
-            today.getMonth() &&
-        completedDate.getDate() ===
-            today.getDate()
-    )
-}
-
 const todayHabits = computed(() =>
     habits.value.filter(habit =>
         habitService.isScheduledForToday(
@@ -97,14 +77,14 @@ const todayHabits = computed(() =>
 
 const completedHabitsToday = computed(() =>
     todayHabits.value.filter(habit =>
-        isHabitCompletedToday(habit)
+        habitService.isCompletedToday(habit)
     )
 )
 
 const pendingHabitsToday = computed(() =>
     todayHabits.value.filter(habit =>
-        !isHabitCompletedToday(habit) &&
-        !habit.failed
+        !habitService.isCompletedToday(habit) &&
+        !habitService.isFailedToday(habit)
     )
 )
 
@@ -256,7 +236,7 @@ onMounted(() => {
                     <div class="progress-grid">
                         <article class="progress-card">
                             <div class="progress-icon success">
-                                ✓
+                                <AppIcon name="checkCircle" :size="20" />
                             </div>
 
                             <span class="progress-label">
@@ -274,7 +254,7 @@ onMounted(() => {
 
                         <article class="progress-card">
                             <div class="progress-icon info">
-                                ◇
+                                <AppIcon name="quest" :size="20" />
                             </div>
 
                             <span class="progress-label">
@@ -292,7 +272,7 @@ onMounted(() => {
 
                         <article class="progress-card">
                             <div class="progress-icon special">
-                                🔥
+                                <AppIcon name="flame" :size="20" />
                             </div>
 
                             <span class="progress-label">
@@ -310,7 +290,7 @@ onMounted(() => {
 
                         <article class="progress-card">
                             <div class="progress-icon coin">
-                                🪙
+                                <AppIcon name="coins" :size="20" />
                             </div>
 
                             <span class="progress-label">
@@ -348,7 +328,7 @@ onMounted(() => {
                     <div class="summary-grid">
                         <article class="summary-card">
                             <div class="summary-icon">
-                                ☑
+                                <AppIcon name="checkSquare" :size="19" />
                             </div>
 
                             <div>
@@ -372,7 +352,7 @@ onMounted(() => {
 
                         <article class="summary-card">
                             <div class="summary-icon">
-                                🔥
+                                <AppIcon name="flame" :size="19" />
                             </div>
 
                             <div>
@@ -396,7 +376,7 @@ onMounted(() => {
 
                         <article class="summary-card">
                             <div class="summary-icon">
-                                📅
+                                <AppIcon name="calendar" :size="19" />
                             </div>
 
                             <div>
@@ -425,7 +405,7 @@ onMounted(() => {
                     class="warning-panel"
                 >
                     <div class="warning-icon">
-                        ⚠
+                        <AppIcon name="warning" :size="20" />
                     </div>
 
                     <div>
@@ -537,7 +517,7 @@ onMounted(() => {
 
 .panel-tag {
     color: #718198;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.5px;
     white-space: nowrap;
 }
@@ -592,7 +572,7 @@ onMounted(() => {
 
 .progress-label {
     color: #a8b4c8;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.3px;
 }
 
@@ -647,7 +627,7 @@ onMounted(() => {
     display: block;
     margin-bottom: 5px;
     color: #b16eff;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1px;
 }
 

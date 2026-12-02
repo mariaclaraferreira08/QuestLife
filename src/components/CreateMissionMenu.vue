@@ -3,6 +3,7 @@ import {
     onMounted,
     onUnmounted
 } from "vue"
+import AppIcon from "./AppIcon.vue"
 
 const emit = defineEmits([
     "close",
@@ -75,7 +76,7 @@ onUnmounted(() => {
                         aria-label="Fechar"
                         @click="closeMenu"
                     >
-                        ×
+                            <AppIcon name="close" :size="18" />
                     </button>
                 </header>
 
@@ -90,7 +91,7 @@ onUnmounted(() => {
                         "
                     >
                         <div class="option-icon">
-                            ☑
+                            <AppIcon name="quest" :size="22" />
                         </div>
 
                         <div class="option-content">
@@ -105,7 +106,7 @@ onUnmounted(() => {
                         </div>
 
                         <span class="option-arrow">
-                            →
+                            <AppIcon name="chevronRight" :size="16" />
                         </span>
                     </button>
 
@@ -119,7 +120,7 @@ onUnmounted(() => {
                         "
                     >
                         <div class="option-icon">
-                            🔥
+                            <AppIcon name="flame" :size="22" />
                         </div>
 
                         <div class="option-content">
@@ -134,7 +135,7 @@ onUnmounted(() => {
                         </div>
 
                         <span class="option-arrow">
-                            →
+                            <AppIcon name="chevronRight" :size="16" />
                         </span>
                     </button>
 
@@ -148,7 +149,7 @@ onUnmounted(() => {
                         "
                     >
                         <div class="option-icon">
-                            📅
+                            <AppIcon name="calendar" :size="22" />
                         </div>
 
                         <div class="option-content">
@@ -163,7 +164,7 @@ onUnmounted(() => {
                         </div>
 
                         <span class="option-arrow">
-                            →
+                            <AppIcon name="chevronRight" :size="16" />
                         </span>
                     </button>
                 </div>

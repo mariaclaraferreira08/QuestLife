@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../AppIcon.vue"
+
 defineProps({
     playerName: {
         type: String,
@@ -16,7 +18,7 @@ const emit =
     <div class="overlay">
         <section class="gift-modal">
             <div class="gift-icon">
-                🎁
+                <AppIcon name="gift" :size="30" />
             </div>
 
             <span class="eyebrow">
@@ -35,7 +37,7 @@ const emit =
             </p>
 
             <div class="reward">
-                <span>🪙</span>
+                <AppIcon name="coins" :size="18" />
 
                 <div>
                     <strong>
