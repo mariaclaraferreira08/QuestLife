@@ -6,6 +6,7 @@ import {
 } from "vue"
 
 import TaskList from "../components/TaskList.vue"
+import AppIcon from "../components/AppIcon.vue"
 import TaskFilters from "../components/tasks/TaskFilters.vue"
 import TaskFeedback from "../components/tasks/TaskFeedback.vue"
 
@@ -438,7 +439,8 @@ onMounted(() => {
                 to="/tasks/new"
                 class="new-task-button"
             >
-                + NOVA MISSÃO
+                <AppIcon name="plus" :size="15" />
+                NOVA MISSÃO
             </RouterLink>
         </header>
 

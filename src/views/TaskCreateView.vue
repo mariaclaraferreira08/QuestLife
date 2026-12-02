@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from "vue"
 import { useRouter } from "vue-router"
+import AppIcon from "../components/AppIcon.vue"
 import taskService from "../services/taskService"
 
 const router = useRouter()
@@ -17,27 +18,27 @@ const difficulties = [
     {
         id: "trivial",
         name: "Trivial",
-        symbol: "✦"
+        stars: 1
     },
     {
         id: "easy",
         name: "Fácil",
-        symbol: "✦✦"
+        stars: 2
     },
     {
         id: "medium",
         name: "Médio",
-        symbol: "✦✦✦"
+        stars: 3
     },
     {
         id: "hard",
         name: "Difícil",
-        symbol: "✦✦✦✦"
+        stars: 4
     },
     {
         id: "legendary",
         name: "Lendário",
-        symbol: "♛"
+        stars: 5
     }
 ]
 
@@ -94,8 +95,9 @@ function createTask() {
             <RouterLink
                 to="/tasks"
                 class="back-button"
+                aria-label="Voltar para tarefas"
             >
-                ←
+                <AppIcon name="arrowLeft" :size="18" />
             </RouterLink>
 
             <div class="header-title">
@@ -172,13 +174,15 @@ function createTask() {
                             class="remove-subtask"
                             @click="removeSubtask(subtask.id)"
                         >
-                            ×
+                            <AppIcon name="close" :size="16" />
                         </button>
                     </div>
                 </div>
 
                 <div class="add-subtask">
-                    <span class="plus">+</span>
+                    <span class="plus">
+                        <AppIcon name="plus" :size="16" />
+                    </span>
 
                     <input
                         v-model="newSubtaskTitle"
@@ -216,7 +220,13 @@ function createTask() {
                         @click="difficulty = item.id"
                     >
                         <span class="difficulty-symbol">
-                            {{ item.symbol }}
+                            <AppIcon
+                                v-for="star in item.stars"
+                                :key="star"
+                                name="star"
+                                :size="14"
+                                :tone="item.id === 'legendary' ? 'gold' : 'arcane'"
+                            />
                         </span>
 
                         <strong>
@@ -263,7 +273,8 @@ function createTask() {
                     :disabled="title.trim().length === 0"
                     @click="createTask"
                 >
-                    + CRIAR MISSÃO
+                    <AppIcon name="plus" :size="15" />
+                    CRIAR MISSÃO
                 </button>
             </div>
         </div>
