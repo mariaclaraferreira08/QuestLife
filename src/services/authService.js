@@ -276,6 +276,8 @@ const authService = {
             email:
                 normalizedEmail,
             passwordHash,
+            hasReturned:
+                false,
             createdAt:
                 new Date()
                     .toISOString()
@@ -360,6 +362,9 @@ const authService = {
             }
         }
 
+        account.hasReturned = true
+        saveAccounts(accounts)
+
         storageService.save(
             ACTIVE_USER_KEY,
             normalizedEmail
@@ -378,9 +383,8 @@ const authService = {
      */
 
     logout() {
-        storageService.save(
-            ACTIVE_USER_KEY,
-            ""
+        storageService.remove(
+            ACTIVE_USER_KEY
         )
     }
 }

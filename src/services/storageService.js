@@ -10,7 +10,11 @@ const storageService = {
             return null
         }
 
-        return JSON.parse(data)
+        try {
+            return JSON.parse(data)
+        } catch {
+            return null
+        }
     },
 
     remove(key) {

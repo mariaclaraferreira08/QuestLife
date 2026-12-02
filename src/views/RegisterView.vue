@@ -5,6 +5,7 @@ import {
     useRouter
 } from "vue-router"
 
+import AppIcon from "../components/AppIcon.vue"
 import authService from "../services/authService"
 import playerService from "../services/playerService"
 
@@ -61,11 +62,6 @@ async function register() {
 
             return
         }
-
-        sessionStorage.setItem(
-            "questlife_new_account",
-            "true"
-        )
 
         playerService.loadCurrentPlayer()
 
@@ -181,11 +177,10 @@ async function register() {
                                     !showPassword
                             "
                         >
-                            {{
-                                showPassword
-                                    ? "◉"
-                                    : "◌"
-                            }}
+                            <AppIcon
+                                :name="showPassword ? 'eyeOff' : 'eye'"
+                                :size="18"
+                            />
                         </button>
                     </div>
                 </label>
@@ -200,11 +195,11 @@ async function register() {
                                 passwordRules.minLength
                         }"
                     >
-                        {{
-                            passwordRules.minLength
-                                ? "✓"
-                                : "○"
-                        }}
+                        <AppIcon
+                            :name="passwordRules.minLength ? 'checkCircle' : 'circle'"
+                            :size="14"
+                            :tone="passwordRules.minLength ? 'success' : 'muted'"
+                        />
                         Pelo menos 8 caracteres
                     </span>
 
@@ -214,11 +209,11 @@ async function register() {
                                 passwordRules.uppercase
                         }"
                     >
-                        {{
-                            passwordRules.uppercase
-                                ? "✓"
-                                : "○"
-                        }}
+                        <AppIcon
+                            :name="passwordRules.uppercase ? 'checkCircle' : 'circle'"
+                            :size="14"
+                            :tone="passwordRules.uppercase ? 'success' : 'muted'"
+                        />
                         Uma letra maiúscula
                     </span>
 
@@ -228,11 +223,11 @@ async function register() {
                                 passwordRules.lowercase
                         }"
                     >
-                        {{
-                            passwordRules.lowercase
-                                ? "✓"
-                                : "○"
-                        }}
+                        <AppIcon
+                            :name="passwordRules.lowercase ? 'checkCircle' : 'circle'"
+                            :size="14"
+                            :tone="passwordRules.lowercase ? 'success' : 'muted'"
+                        />
                         Uma letra minúscula
                     </span>
 
@@ -242,11 +237,11 @@ async function register() {
                                 passwordRules.number
                         }"
                     >
-                        {{
-                            passwordRules.number
-                                ? "✓"
-                                : "○"
-                        }}
+                        <AppIcon
+                            :name="passwordRules.number ? 'checkCircle' : 'circle'"
+                            :size="14"
+                            :tone="passwordRules.number ? 'success' : 'muted'"
+                        />
                         Um número
                     </span>
 
@@ -256,11 +251,11 @@ async function register() {
                                 passwordRules.special
                         }"
                     >
-                        {{
-                            passwordRules.special
-                                ? "✓"
-                                : "○"
-                        }}
+                        <AppIcon
+                            :name="passwordRules.special ? 'checkCircle' : 'circle'"
+                            :size="14"
+                            :tone="passwordRules.special ? 'success' : 'muted'"
+                        />
                         Um símbolo
                     </span>
                 </div>
@@ -302,11 +297,10 @@ async function register() {
                                     !showConfirmPassword
                             "
                         >
-                            {{
-                                showConfirmPassword
-                                    ? "◉"
-                                    : "◌"
-                            }}
+                            <AppIcon
+                                :name="showConfirmPassword ? 'eyeOff' : 'eye'"
+                                :size="18"
+                            />
                         </button>
                     </div>
                 </label>
@@ -318,7 +312,8 @@ async function register() {
                     "
                     class="password-match"
                 >
-                    ✓ As senhas coincidem
+                    <AppIcon name="checkCircle" :size="14" />
+                    As senhas coincidem
                 </span>
 
                 <p

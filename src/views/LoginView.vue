@@ -2,6 +2,7 @@
 import { ref } from "vue"
 import { RouterLink, useRouter } from "vue-router"
 
+import AppIcon from "../components/AppIcon.vue"
 import authService from "../services/authService"
 import playerService from "../services/playerService"
 
@@ -134,11 +135,10 @@ async function login() {
                                     !showPassword
                             "
                         >
-                            {{
-                                showPassword
-                                    ? "◉"
-                                    : "◌"
-                            }}
+                            <AppIcon
+                                :name="showPassword ? 'eyeOff' : 'eye'"
+                                :size="18"
+                            />
                         </button>
                     </div>
                 </label>
