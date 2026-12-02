@@ -3,6 +3,35 @@ import authService from "./authService"
 
 const LEGACY_KEY = "dailies"
 const MIGRATION_KEY = "questlife_legacy_migrations"
+const DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000
+
+function getCalendarDayNumber(dateKey) {
+    if (typeof dateKey !== "string") {
+        return null
+    }
+
+    const date = new Date(
+        `${dateKey}T00:00:00.000Z`
+    )
+
+    if (
+        Number.isNaN(date.getTime()) ||
+        date.toISOString().slice(0, 10) !== dateKey
+    ) {
+        return null
+    }
+
+    return date.getTime() / DAY_IN_MILLISECONDS
+}
+
+function getWeekStartDayNumber(dayNumber) {
+    const dayOfWeek =
+        new Date(
+            dayNumber * DAY_IN_MILLISECONDS
+        ).getUTCDay()
+
+    return dayNumber - ((dayOfWeek + 6) % 7)
+}
 
 function getDailiesKey() {
     return authService.getUserStorageKey("dailies")
@@ -262,7 +291,7 @@ const dailyService = {
         )
     },
 
-    getTodayName() {
+    getTodayName(date = new Date()) {
         const days = [
             "sunday",
             "monday",
@@ -273,9 +302,7 @@ const dailyService = {
             "saturday"
         ]
 
-        return days[
-            new Date().getDay()
-        ]
+        return days[date.getDay()]
     },
 
     /*
@@ -284,25 +311,42 @@ const dailyService = {
      * =========================
      */
 
-    isScheduledToday(daily) {
+    isScheduledToday(
+        daily,
+        today = new Date()
+    ) {
         if (!daily) {
             return false
         }
-
-        const today =
-            new Date()
 
         const todayKey =
             this.getDateKey(
                 today
             )
 
-        if (
-            daily.startDate &&
-            todayKey <
-                daily.startDate
-        ) {
+        const todayDayNumber =
+            getCalendarDayNumber(todayKey)
+
+        if (todayDayNumber === null) {
             return false
+        }
+
+        let startDayNumber = null
+
+        if (
+            daily.startDate
+        ) {
+            startDayNumber =
+                getCalendarDayNumber(
+                    daily.startDate
+                )
+
+            if (
+                startDayNumber === null ||
+                todayDayNumber < startDayNumber
+            ) {
+                return false
+            }
         }
 
         const daysOfWeek =
@@ -314,7 +358,7 @@ const dailyService = {
             0
         ) {
             const todayName =
-                this.getTodayName()
+                this.getTodayName(today)
 
             if (
                 !daysOfWeek.includes(
@@ -340,41 +384,21 @@ const dailyService = {
             return true
         }
 
-        const startDate =
-            new Date(
-                `${daily.startDate}T00:00:00`
+        const startWeek =
+            getWeekStartDayNumber(
+                startDayNumber
             )
 
-        const currentDate =
-            new Date(
-                today.getFullYear(),
-                today.getMonth(),
-                today.getDate()
+        const currentWeek =
+            getWeekStartDayNumber(
+                todayDayNumber
             )
 
-        const difference =
-            currentDate.getTime() -
-            startDate.getTime()
-
-        if (
-            difference < 0
-        ) {
-            return false
-        }
-
-        const differenceDays =
-            Math.floor(
-                difference /
-                (
-                    1000 *
-                    60 *
-                    60 *
-                    24
-                )
-            )
+        const differenceWeeks =
+            (currentWeek - startWeek) / 7
 
         return (
-            differenceDays %
+            differenceWeeks %
                 repeatEvery ===
             0
         )

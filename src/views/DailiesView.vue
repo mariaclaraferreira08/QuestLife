@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from "vue"
+import AppIcon from "../components/AppIcon.vue"
 import DailyForm from "../components/dailies/DailyForm.vue"
 import DailyCard from "../components/dailies/DailyCard.vue"
 import DailyFilters from "../components/dailies/DailyFilters.vue"
@@ -320,7 +321,8 @@ onMounted(() => {
                 class="new-button"
                 @click="showForm = true"
             >
-                + NOVA DIÁRIA
+                <AppIcon name="plus" :size="15" />
+                NOVA DIÁRIA
             </button>
         </header>
 
@@ -340,7 +342,7 @@ onMounted(() => {
                 v-if="dailies.length === 0"
                 class="empty"
             >
-                <span>📅</span>
+                <AppIcon name="calendar" :size="38" />
                 <h2>Nenhuma diária criada</h2>
 
                 <p>
