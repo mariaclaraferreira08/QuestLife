@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue"
+import AppIcon from "../../AppIcon.vue"
 
 const props = defineProps({
     modelValue: {
@@ -311,7 +312,7 @@ function goToToday() {
                 aria-label="Mês anterior"
                 @click="previousMonth"
             >
-                ‹
+                <AppIcon name="chevronLeft" :size="16" />
             </button>
 
             <strong>
@@ -324,7 +325,7 @@ function goToToday() {
                 aria-label="Próximo mês"
                 @click="nextMonth"
             >
-                ›
+                <AppIcon name="chevronRight" :size="16" />
             </button>
         </header>
 

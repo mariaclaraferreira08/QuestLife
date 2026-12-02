@@ -4,6 +4,7 @@ import {
     ref,
     watch
 } from "vue"
+import AppIcon from "../../AppIcon.vue"
 
 const props = defineProps({
     show: {
@@ -161,9 +162,10 @@ function confirm() {
                 <button
                     type="button"
                     class="close"
+                    aria-label="Fechar"
                     @click="$emit('close')"
                 >
-                    ×
+                    <AppIcon name="close" :size="16" />
                 </button>
             </header>
 

@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "./AppIcon.vue"
+
 defineProps({
     player: {
         type: Object,
@@ -16,7 +18,8 @@ defineProps({
 
         <div class="status">
             <label>
-                ❤️ Vida: {{ player.health }}/100
+                <AppIcon name="heart" :size="14" />
+                Vida: {{ player.health }}/100
             </label>
 
             <div class="progress">
@@ -29,7 +32,8 @@ defineProps({
 
         <div class="status">
             <label>
-                ⭐ XP: {{ player.xp }}/100
+                <AppIcon name="star" :size="14" />
+                XP: {{ player.xp }}/100
             </label>
 
             <div class="progress">
@@ -41,7 +45,8 @@ defineProps({
         </div>
 
         <div class="coins">
-            🪙 {{ player.coins }} moedas
+            <AppIcon name="coins" :size="14" />
+            {{ player.coins }} moedas
         </div>
     </section>
 </template>

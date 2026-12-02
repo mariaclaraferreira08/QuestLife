@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../AppIcon.vue"
+
 defineProps({
     activeQuests: {
         type: Number,
@@ -24,7 +26,7 @@ defineProps({
         </div>
 
         <div class="welcome-decoration">
-            ✦
+            <AppIcon name="sparkle" :size="34" />
         </div>
     </section>
 </template>

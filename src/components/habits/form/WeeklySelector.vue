@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../../AppIcon.vue"
+
 const props = defineProps({
     modelValue: {
         type: Array,
@@ -106,7 +108,7 @@ function toggleDay(dayId) {
                 v-if="modelValue.length > 0"
             >
                 <span class="selection-dot">
-                    ●
+                    <AppIcon name="checkCircle" :size="14" />
                 </span>
 
                 <span>
@@ -122,7 +124,7 @@ function toggleDay(dayId) {
 
             <template v-else>
                 <span class="warning-dot">
-                    ○
+                    <AppIcon name="circle" :size="14" />
                 </span>
 
                 <span>

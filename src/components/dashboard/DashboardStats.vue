@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../AppIcon.vue"
+
 defineProps({
     completedQuests: {
         type: Number,
@@ -41,7 +43,7 @@ defineProps({
         <div class="stats-grid">
             <article class="stat-card completed">
                 <div class="stat-icon">
-                    ✓
+                    <AppIcon name="checkCircle" :size="20" />
                 </div>
 
                 <div class="stat-content">
@@ -61,7 +63,7 @@ defineProps({
 
             <article class="stat-card active">
                 <div class="stat-icon">
-                    ◇
+                    <AppIcon name="quest" :size="20" />
                 </div>
 
                 <div class="stat-content">
@@ -81,7 +83,7 @@ defineProps({
 
             <article class="stat-card habits">
                 <div class="stat-icon">
-                    ♨
+                    <AppIcon name="flame" :size="20" />
                 </div>
 
                 <div class="stat-content">
@@ -101,7 +103,7 @@ defineProps({
 
             <article class="stat-card coins">
                 <div class="stat-icon">
-                    ●
+                    <AppIcon name="coins" :size="20" />
                 </div>
 
                 <div class="stat-content">

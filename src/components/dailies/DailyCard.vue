@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from "vue"
+import AppIcon from "../AppIcon.vue"
 import dailyService from "../../services/dailyService"
 
 const props = defineProps({
@@ -189,9 +190,11 @@ function removeDaily() {
             title="Concluir diária"
             @click="completeDaily"
         >
-            <span v-if="completedToday">
-                ✓
-            </span>
+            <AppIcon
+                v-if="completedToday"
+                name="check"
+                :size="17"
+            />
         </button>
 
         <div class="daily-content">
@@ -220,7 +223,7 @@ function removeDaily() {
                     class="stat-item"
                     title="Sequência atual"
                 >
-                    🔥
+                    <AppIcon name="flame" :size="14" />
                     {{ daily.streak || 0 }}
                     {{
                         (daily.streak || 0) === 1
@@ -233,7 +236,7 @@ function removeDaily() {
                     class="stat-item"
                     title="Melhor sequência"
                 >
-                    🏆
+                    <AppIcon name="trophy" :size="14" />
                     {{
                         daily.bestStreak ||
                         0
@@ -244,7 +247,7 @@ function removeDaily() {
                     class="stat-item schedule-stat"
                     title="Dias programados"
                 >
-                    ⟳
+                    <AppIcon name="repeat" :size="14" />
                     {{ scheduledDaysText }}
                 </span>
 
@@ -252,28 +255,32 @@ function removeDaily() {
                     v-if="!scheduledToday"
                     class="not-scheduled"
                 >
-                    ◷ Não programada hoje
+                    <AppIcon name="clock" :size="13" />
+                    Não programada hoje
                 </span>
 
                 <span
                     v-else-if="completedToday"
                     class="done"
                 >
-                    ✓ Concluída hoje
+                    <AppIcon name="checkCircle" :size="13" />
+                    Concluída hoje
                 </span>
 
                 <span
                     v-else-if="failedToday"
                     class="failed-status"
                 >
-                    ✕ Não cumprida hoje
+                    <AppIcon name="xCircle" :size="13" />
+                    Não cumprida hoje
                 </span>
 
                 <span
                     v-else
                     class="pending"
                 >
-                    ◦ Pendente hoje
+                    <AppIcon name="circle" :size="13" />
+                    Pendente hoje
                 </span>
             </div>
         </div>
@@ -289,7 +296,8 @@ function removeDaily() {
                 title="Marcar como não cumprida"
                 @click="failDaily"
             >
-                ✕ FALHEI
+                <AppIcon name="close" :size="14" />
+                FALHEI
             </button>
 
             <button
@@ -298,7 +306,7 @@ function removeDaily() {
                 title="Excluir diária"
                 @click="removeDaily"
             >
-                ×
+                <AppIcon name="close" :size="16" />
             </button>
         </div>
     </article>

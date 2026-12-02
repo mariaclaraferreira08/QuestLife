@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from "vue"
+import AppIcon from "../AppIcon.vue"
 
 const props = defineProps({
     modelValue: {
@@ -89,7 +90,11 @@ function clearFilters() {
                 :class="{ active: activeFilters > 0 }"
                 @click="open = !open"
             >
-                <span class="filter-symbol">◇</span>
+                <AppIcon
+                    class="filter-symbol"
+                    name="filter"
+                    :size="16"
+                />
                 <span>FILTRAR</span>
 
                 <span
@@ -99,9 +104,11 @@ function clearFilters() {
                     {{ activeFilters }}
                 </span>
 
-                <span class="filter-arrow">
-                    {{ open ? "▲" : "▼" }}
-                </span>
+                <AppIcon
+                    class="filter-arrow"
+                    :name="open ? 'chevronUp' : 'chevronDown'"
+                    :size="12"
+                />
             </button>
 
             <span class="result-count">

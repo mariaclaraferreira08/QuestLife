@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, watch } from "vue"
 
+import AppIcon from "../AppIcon.vue"
 import DifficultySelector from "./form/DifficultySelector.vue"
 import FrequencySelector from "./form/FrequencySelector.vue"
 import WeeklySelector from "./form/WeeklySelector.vue"
@@ -326,7 +327,8 @@ function cancel() {
                 class="create-button"
                 @click="createHabit"
             >
-                + CRIAR HÁBITO
+                <AppIcon name="plus" :size="14" />
+                CRIAR HÁBITO
             </button>
         </div>
 

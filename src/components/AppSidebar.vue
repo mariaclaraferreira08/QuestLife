@@ -2,6 +2,7 @@
 import { ref, computed } from "vue"
 import { useRouter } from "vue-router"
 
+import AppIcon from "./AppIcon.vue"
 import playerService from "../services/playerService"
 import authService from "../services/authService"
 import CreateMissionMenu from "./CreateMissionMenu.vue"
@@ -76,11 +77,16 @@ function logout() {
             :title="collapsed ? 'Expandir menu' : 'Recolher menu'"
             @click="emit('toggle')"
         >
-            <span>{{ collapsed ? "›" : "‹" }}</span>
+            <AppIcon
+                :name="collapsed ? 'chevronRight' : 'chevronLeft'"
+                :size="18"
+            />
         </button>
 
         <div class="brand">
-            <div class="brand-icon">⚔</div>
+            <div class="brand-icon">
+                <AppIcon name="sword" :size="22" />
+            </div>
 
             <span
                 v-if="!collapsed"
@@ -100,7 +106,8 @@ function logout() {
                 </span>
 
                 <span>
-                    🪙 {{ player.coins }}
+                    <AppIcon name="coins" :size="14" />
+                    {{ player.coins }}
                 </span>
             </div>
 
@@ -145,7 +152,7 @@ function logout() {
                 {{ player.level }}
             </strong>
 
-            <span>🪙</span>
+            <AppIcon name="coins" :size="16" />
         </div>
 
         <nav class="navigation">
@@ -154,7 +161,7 @@ function logout() {
                 class="nav-item"
                 title="Dashboard"
             >
-                <span class="nav-icon">⌂</span>
+                <AppIcon class="nav-icon" name="home" :size="20" />
 
                 <span
                     v-if="!collapsed"
@@ -169,7 +176,7 @@ function logout() {
                 class="nav-item"
                 title="Tarefas"
             >
-                <span class="nav-icon">☑</span>
+                <AppIcon class="nav-icon" name="quest" :size="20" />
 
                 <span
                     v-if="!collapsed"
@@ -184,7 +191,7 @@ function logout() {
                 class="nav-item"
                 title="Hábitos"
             >
-                <span class="nav-icon">🔥</span>
+                <AppIcon class="nav-icon" name="flame" :size="20" />
 
                 <span
                     v-if="!collapsed"
@@ -199,7 +206,7 @@ function logout() {
                 class="nav-item"
                 title="Diárias"
             >
-                <span class="nav-icon">📅</span>
+                <AppIcon class="nav-icon" name="calendar" :size="20" />
 
                 <span
                     v-if="!collapsed"
@@ -214,7 +221,7 @@ function logout() {
                 class="nav-item"
                 title="Loja"
             >
-                <span class="nav-icon">🧪</span>
+                <AppIcon class="nav-icon" name="potion" :size="20" />
 
                 <span
                     v-if="!collapsed"
@@ -232,7 +239,9 @@ function logout() {
                 :title="collapsed ? 'Nova missão' : ''"
                 @click="openCreateMenu"
             >
-                <span class="new-quest-plus">+</span>
+                <span class="new-quest-plus">
+                    <AppIcon name="plus" :size="18" />
+                </span>
 
                 <span v-if="!collapsed">
                     NOVA MISSÃO
@@ -245,7 +254,9 @@ function logout() {
                 :title="collapsed ? 'Sair da Guilda' : ''"
                 @click="logout"
             >
-                <span class="logout-icon">↪</span>
+                <span class="logout-icon">
+                    <AppIcon name="logout" :size="18" />
+                </span>
 
                 <span v-if="!collapsed">
                     SAIR DA GUILDA

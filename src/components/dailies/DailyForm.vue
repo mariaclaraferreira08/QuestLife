@@ -4,6 +4,7 @@ import {
     computed
 } from "vue"
 
+import AppIcon from "../AppIcon.vue"
 import DailyDifficultySelector from "./form/DailyDifficultySelector.vue"
 import DailyDateSelector from "./form/DailyDateSelector.vue"
 import DailyWeekdaySelector from "./form/DailyWeekdaySelector.vue"
@@ -245,7 +246,7 @@ function cancel() {
                             "
                             @click="decreaseInterval"
                         >
-                            −
+                            <AppIcon name="minus" :size="16" />
                         </button>
 
                         <div class="interval-value">
@@ -267,7 +268,7 @@ function cancel() {
                             class="interval-button"
                             @click="increaseInterval"
                         >
-                            +
+                            <AppIcon name="plus" :size="16" />
                         </button>
                     </div>
                 </section>
@@ -296,11 +297,13 @@ function cancel() {
 
             <div class="summary-details">
                 <span>
-                    📅 {{ selectedDaysText }}
+                    <AppIcon name="calendar" :size="14" />
+                    {{ selectedDaysText }}
                 </span>
 
                 <span>
-                    ↻ A cada
+                    <AppIcon name="repeat" :size="14" />
+                    A cada
                     {{ form.repeatEvery }}
                     {{
                         form.repeatEvery === 1
@@ -310,7 +313,8 @@ function cancel() {
                 </span>
 
                 <span>
-                    ✦ {{ difficultyText }}
+                    <AppIcon name="star" :size="14" />
+                    {{ difficultyText }}
                 </span>
             </div>
         </section>
@@ -341,7 +345,8 @@ function cancel() {
                 class="create-button"
                 :disabled="!canCreate"
             >
-                + CRIAR DIÁRIA
+                <AppIcon name="plus" :size="14" />
+                CRIAR DIÁRIA
             </button>
         </footer>
     </form>

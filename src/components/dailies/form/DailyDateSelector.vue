@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../../AppIcon.vue"
+
 import {
     ref,
     computed
@@ -81,7 +83,7 @@ function toggleCalendar() {
             </div>
 
             <span class="calendar-icon">
-                📅
+                <AppIcon name="calendar" :size="18" />
             </span>
         </button>
 

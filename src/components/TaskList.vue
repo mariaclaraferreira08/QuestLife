@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "./AppIcon.vue"
+
 defineProps({
     tasks: {
         type: Array,
@@ -66,7 +68,7 @@ function toggleSubtask(
             class="empty-state"
         >
             <span class="empty-icon">
-                ⚔
+                <AppIcon name="sword" :size="28" />
             </span>
 
             <h2>
@@ -143,7 +145,7 @@ function toggleSubtask(
                         )
                     "
                 >
-                    ×
+                    <AppIcon name="close" :size="16" />
                 </button>
             </div>
 
@@ -153,7 +155,8 @@ function toggleSubtask(
                 v-if="task.deadline"
                 class="deadline"
             >
-                ◷ PRAZO:
+                <AppIcon name="clock" :size="14" />
+                PRAZO:
                 {{ task.deadline }}
             </div>
 
@@ -191,11 +194,11 @@ function toggleSubtask(
                                 subtask.completed
                         }"
                     >
-                        {{
-                            subtask.completed
-                                ? "✓"
-                                : ""
-                        }}
+                        <AppIcon
+                            v-if="subtask.completed"
+                            name="check"
+                            :size="13"
+                        />
                     </span>
 
                     <span
@@ -224,7 +227,8 @@ function toggleSubtask(
                     )
                 "
             >
-                + Adicionar etapa
+                <AppIcon name="plus" :size="14" />
+                Adicionar etapa
             </button>
 
             <!-- AÇÕES -->
@@ -246,7 +250,8 @@ function toggleSubtask(
                             )
                         "
                     >
-                        ✓ CONCLUIR
+                        <AppIcon name="check" :size="14" />
+                        CONCLUIR
                     </button>
 
                     <button
@@ -259,7 +264,8 @@ function toggleSubtask(
                             )
                         "
                     >
-                        ✕ FALHAR
+                        <AppIcon name="close" :size="14" />
+                        FALHAR
                     </button>
                 </template>
 
@@ -269,7 +275,8 @@ function toggleSubtask(
                     "
                     class="completed-label"
                 >
-                    ✓ MISSÃO CONCLUÍDA
+                    <AppIcon name="checkCircle" :size="14" />
+                    MISSÃO CONCLUÍDA
                 </span>
 
                 <span
@@ -278,7 +285,8 @@ function toggleSubtask(
                     "
                     class="failed-label"
                 >
-                    ✕ MISSÃO FALHOU
+                    <AppIcon name="xCircle" :size="14" />
+                    MISSÃO FALHOU
                 </span>
             </div>
         </article>

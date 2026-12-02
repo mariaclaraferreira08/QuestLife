@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../../AppIcon.vue"
+
 const props = defineProps({
     modelValue: {
         type: Array,
@@ -103,14 +105,15 @@ function toggleDay(day) {
             v-if="modelValue.length === 0"
             class="warning"
         >
-            ○ Selecione pelo menos um dia.
+            <AppIcon name="circle" :size="14" />
+            Selecione pelo menos um dia.
         </p>
 
         <p
             v-else
             class="selected-count"
         >
-            ✓
+            <AppIcon name="checkCircle" :size="14" />
             {{
                 modelValue.length === 1
                     ? "1 dia selecionado"

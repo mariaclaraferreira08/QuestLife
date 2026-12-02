@@ -1,5 +1,6 @@
 <script setup>
-import { ref, onMounted } from "vue"
+import { computed } from "vue"
+import authService from "../../services/authService"
 
 defineProps({
     player: {
@@ -8,20 +9,9 @@ defineProps({
     }
 })
 
-const isNewPlayer = ref(false)
-
-onMounted(() => {
-    isNewPlayer.value =
-        sessionStorage.getItem(
-            "questlife_new_account"
-        ) === "true"
-
-    if (isNewPlayer.value) {
-        sessionStorage.removeItem(
-            "questlife_new_account"
-        )
-    }
-})
+const isNewPlayer = computed(() =>
+    authService.getCurrentUser()?.hasReturned === false
+)
 </script>
 
 <template>
@@ -29,7 +19,7 @@ onMounted(() => {
         <div class="hero-content">
             <span class="eyebrow">
                 <template v-if="isNewPlayer">
-                    BEM-VINDO AO QUESTLIFE,
+                    SUA JORNADA COMEÇA AGORA,
                     {{
                         player.name?.toUpperCase() ||
                         "AVENTUREIRO"

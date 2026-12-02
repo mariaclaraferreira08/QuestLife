@@ -4,6 +4,14 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap");
 
+:root {
+    --icon-silver: #E8E7F2;
+    --icon-arcane: #A78BFA;
+    --icon-gold: #F6C453;
+    --icon-danger: #F87171;
+    --icon-success: #6EE7B7;
+    --icon-muted: #AAB0C0;
+}
 
 /* =========================================
    RESET

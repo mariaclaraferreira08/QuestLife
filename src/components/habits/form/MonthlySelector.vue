@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../../AppIcon.vue"
+
 const props = defineProps({
     modelValue: {
         type: Number,
@@ -53,7 +55,7 @@ function increase() {
                 :disabled="modelValue <= 1"
                 @click="decrease"
             >
-                −
+                <AppIcon name="minus" :size="16" />
             </button>
 
             <div class="counter-value">
@@ -76,7 +78,7 @@ function increase() {
                 :disabled="modelValue >= 31"
                 @click="increase"
             >
-                +
+                <AppIcon name="plus" :size="16" />
             </button>
         </div>
 

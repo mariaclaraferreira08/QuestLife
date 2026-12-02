@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../../AppIcon.vue"
+
 defineProps({
     activeEffects: {
         type: Object,
@@ -39,7 +41,8 @@ function getTypeLabel(type) {
         >
             <div>
                 <strong>
-                    🛡 Proteção ativa
+                    <AppIcon name="shield" :size="14" />
+                    Proteção ativa
                 </strong>
 
                 <span>
@@ -69,7 +72,8 @@ function getTypeLabel(type) {
         >
             <div>
                 <strong>
-                    🔥 Streak protegida
+                    <AppIcon name="flame" :size="14" />
+                    Streak protegida
                 </strong>
 
                 <span>

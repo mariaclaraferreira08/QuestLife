@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../AppIcon.vue"
+
 defineProps({
     playerName: {
         type: String,
@@ -64,9 +66,18 @@ defineProps({
             </div>
 
             <div class="merchant-info">
-                <span>✦ POÇÕES</span>
-                <span>✦ RELÍQUIAS</span>
-                <span>✦ ARTEFATOS</span>
+                <span>
+                    <AppIcon name="sparkle" :size="13" />
+                    POÇÕES
+                </span>
+                <span>
+                    <AppIcon name="sparkle" :size="13" />
+                    RELÍQUIAS
+                </span>
+                <span>
+                    <AppIcon name="sparkle" :size="13" />
+                    ARTEFATOS
+                </span>
             </div>
         </div>
     </section>

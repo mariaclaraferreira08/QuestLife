@@ -1,6 +1,8 @@
 <script setup>
 import { computed } from "vue"
 
+import AppIcon from "../AppIcon.vue"
+
 const props = defineProps({
     habit: {
         type: Object,
@@ -71,7 +73,7 @@ const bestStreak = computed(() => {
 
             <div class="stat-value">
                 <span class="icon">
-                    🔥
+                    <AppIcon name="flame" :size="18" />
                 </span>
 
                 <strong>
@@ -99,7 +101,7 @@ const bestStreak = computed(() => {
 
             <div class="stat-value">
                 <span class="icon">
-                    🏆
+                    <AppIcon name="trophy" :size="18" />
                 </span>
 
                 <strong>

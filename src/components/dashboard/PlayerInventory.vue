@@ -5,6 +5,7 @@ import {
     onBeforeUnmount
 } from "vue"
 
+import AppIcon from "../AppIcon.vue"
 import InventoryItem from "./inventory/InventoryItem.vue"
 import ActiveEffects from "./inventory/ActiveEffects.vue"
 import SpecialItemModal from "./inventory/SpecialItemModal.vue"
@@ -289,7 +290,7 @@ onBeforeUnmount(() => {
             class="empty-inventory"
         >
             <span>
-                🎒
+                <AppIcon name="backpack" :size="34" />
             </span>
 
             <p>

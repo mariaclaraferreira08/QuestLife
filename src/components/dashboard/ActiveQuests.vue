@@ -1,6 +1,8 @@
 <script setup>
 import TaskList from "../TaskList.vue"
 
+import AppIcon from "../AppIcon.vue"
+
 defineProps({
     tasks: {
         type: Array,
@@ -83,7 +85,8 @@ function toggleSubtask(
                 to="/tasks/new"
                 class="create-button"
             >
-                + Nova missão
+                <AppIcon name="plus" :size="15" />
+                Nova missão
             </RouterLink>
         </div>
 
@@ -102,7 +105,7 @@ function toggleSubtask(
             class="empty-state"
         >
             <span class="empty-icon">
-                ✓
+                <AppIcon name="checkCircle" :size="20" />
             </span>
 
             <div>

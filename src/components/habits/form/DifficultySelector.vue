@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../../AppIcon.vue"
+
 defineProps({
     modelValue: {
         type: String,
@@ -14,27 +16,27 @@ const difficulties = [
     {
         id: "trivial",
         name: "Trivial",
-        stars: "✦"
+        stars: 1
     },
     {
         id: "easy",
         name: "Fácil",
-        stars: "✦✦"
+        stars: 2
     },
     {
         id: "medium",
         name: "Médio",
-        stars: "✦✦✦"
+        stars: 3
     },
     {
         id: "hard",
         name: "Difícil",
-        stars: "✦✦✦✦"
+        stars: 4
     },
     {
         id: "legendary",
         name: "Lendário",
-        stars: "✦✦✦✦✦"
+        stars: 5
     }
 ]
 
@@ -67,7 +69,13 @@ function selectDifficulty(difficultyId) {
                 "
             >
                 <strong>
-                    {{ item.stars }}
+                    <AppIcon
+                        v-for="star in item.stars"
+                        :key="star"
+                        name="star"
+                        :size="14"
+                        :tone="item.id === 'legendary' ? 'gold' : 'arcane'"
+                    />
                 </strong>
 
                 <span>

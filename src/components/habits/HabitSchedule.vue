@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../AppIcon.vue"
+
 import { computed } from "vue"
 
 import habitService from "../../services/habitService"
@@ -204,7 +206,8 @@ function activeDailyDay(dayId) {
                 "
                 class="goal-completed"
             >
-                ✓ META DO PERÍODO CONCLUÍDA
+                <AppIcon name="checkCircle" :size="14" />
+                META DO PERÍODO CONCLUÍDA
             </div>
         </template>
 

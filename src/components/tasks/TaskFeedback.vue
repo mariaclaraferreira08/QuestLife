@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../AppIcon.vue"
+
 defineProps({
     feedback: {
         type: Object,
@@ -18,45 +20,16 @@ const emit = defineEmits([
         :class="feedback.type"
     >
         <div class="feedback-icon">
-            <span
-                v-if="
-                    feedback.type ===
-                    'success'
-                "
-            >
-                ✓
-            </span>
-
-            <span
-                v-else-if="
-                    feedback.type ===
-                    'warning'
-                "
-            >
-                !
-            </span>
-
-            <span
-                v-else-if="
-                    feedback.type ===
-                    'error'
-                "
-            >
-                ×
-            </span>
-
-            <span
-                v-else-if="
-                    feedback.type ===
-                    'special'
-                "
-            >
-                ✦
-            </span>
-
-            <span v-else>
-                i
-            </span>
+            <AppIcon
+                :name="{
+                    success: 'checkCircle',
+                    warning: 'warning',
+                    error: 'xCircle',
+                    special: 'sparkle',
+                    info: 'info'
+                }[feedback.type] || 'info'"
+                :size="18"
+            />
         </div>
 
         <div class="feedback-content">
@@ -72,11 +45,12 @@ const emit = defineEmits([
         <button
             type="button"
             class="feedback-close"
+            aria-label="Fechar mensagem"
             @click="
                 emit('close')
             "
         >
-            ×
+            <AppIcon name="close" :size="16" />
         </button>
     </div>
 </template>

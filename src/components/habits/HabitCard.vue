@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from "vue"
+import AppIcon from "../AppIcon.vue"
 import habitService from "../../services/habitService"
 
 const props = defineProps({
@@ -278,7 +279,7 @@ function removeHabit() {
         <header class="habit-header">
             <div class="habit-title-area">
                 <div class="habit-icon">
-                    🔥
+                    <AppIcon name="flame" :size="20" />
                 </div>
 
                 <div class="habit-title-content">
@@ -319,10 +320,11 @@ function removeHabit() {
             <button
                 type="button"
                 class="remove-button"
+                aria-label="Excluir hábito"
                 title="Excluir hábito"
                 @click="removeHabit"
             >
-                ×
+                <AppIcon name="close" :size="16" />
             </button>
         </header>
 
@@ -368,7 +370,12 @@ function removeHabit() {
                 failed: failedToday
             }"
         >
-            ◉ {{ statusMessage }}
+            <AppIcon
+                :name="failedToday ? 'xCircle' : completedToday ? 'checkCircle' : 'info'"
+                :tone="failedToday ? 'danger' : completedToday ? 'success' : 'muted'"
+                :size="14"
+            />
+            {{ statusMessage }}
         </div>
 
         <section class="progress-card">
@@ -428,7 +435,7 @@ function removeHabit() {
 
                 <div class="streak-value">
                     <strong>
-                        🔥
+                        <AppIcon name="flame" :size="18" />
                         {{
                             habit.streak ||
                             0
@@ -450,7 +457,7 @@ function removeHabit() {
 
                 <div class="streak-value">
                     <strong>
-                        🏆
+                        <AppIcon name="trophy" :size="18" />
                         {{
                             habit.bestStreak ||
                             0
@@ -476,7 +483,8 @@ function removeHabit() {
                 :disabled="!canComplete"
                 @click="completeHabit"
             >
-                ✓ CONCLUIR
+                <AppIcon name="check" :size="14" />
+                CONCLUIR
             </button>
 
             <button
@@ -485,7 +493,8 @@ function removeHabit() {
                 :disabled="!canFail"
                 @click="failHabit"
             >
-                ✕ FALHAR
+                <AppIcon name="close" :size="14" />
+                FALHAR
             </button>
         </section>
 

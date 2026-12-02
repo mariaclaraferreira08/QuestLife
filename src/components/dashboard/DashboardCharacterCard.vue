@@ -1,4 +1,6 @@
 <script setup>
+import AppIcon from "../AppIcon.vue"
+
 defineProps({
     player: {
         type: Object,
@@ -90,7 +92,8 @@ function percentage(value, max) {
             <span>MOEDAS</span>
 
             <strong>
-                🪙 {{ player.coins || 0 }}
+                <AppIcon name="coins" :size="16" />
+                {{ player.coins || 0 }}
             </strong>
         </div>
     </section>
