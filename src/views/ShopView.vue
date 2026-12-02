@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue"
+import AppIcon from "../components/AppIcon.vue"
 import ShopKeeper from "../components/shop/ShopKeeper.vue"
 import shopService from "../services/shopService"
 import playerService from "../services/playerService"
@@ -80,7 +81,10 @@ onMounted(() => {
 
             <div class="wallet">
                 <span>SEU SALDO</span>
-                <strong>🪙 {{ coins }}</strong>
+                <strong>
+                    <AppIcon name="coins" :size="16" />
+                    {{ coins }}
+                </strong>
             </div>
         </header>
 
@@ -96,9 +100,10 @@ onMounted(() => {
 
             <button
                 type="button"
+                aria-label="Fechar mensagem"
                 @click="message = ''"
             >
-                ×
+                <AppIcon name="close" :size="16" />
             </button>
         </div>
 
@@ -167,7 +172,8 @@ onMounted(() => {
                             <span>PREÇO</span>
 
                             <strong>
-                                🪙 {{ item.price }}
+                                <AppIcon name="coins" :size="15" />
+                                {{ item.price }}
                             </strong>
                         </div>
 
