@@ -5,6 +5,7 @@ import { RouterLink, useRouter } from "vue-router"
 import AppIcon from "../components/AppIcon.vue"
 import authService from "../services/authService"
 import playerService from "../services/playerService"
+import debugService from "../services/debugService"
 
 const router = useRouter()
 
@@ -16,11 +17,22 @@ const loading = ref(false)
 const showPassword = ref(false)
 
 async function login() {
+    debugService.log('info', 'Autenticação', 'formulário: enviado', {
+        emailPreenchido: Boolean(email.value.trim()),
+        senhaPreenchida: Boolean(password.value)
+    })
+
     message.value = ""
 
-    if (loading.value) return
+    if (loading.value) {
+        debugService.log('warn', 'Autenticação', 'login: bloqueado', {
+            reason: 'Já existe uma tentativa em andamento'
+        })
+        return
+    }
 
     loading.value = true
+    debugService.log('info', 'Autenticação', 'login: iniciado')
 
     try {
         const result = await authService.login(
@@ -29,6 +41,8 @@ async function login() {
         )
 
         if (!result.success) {
+            debugService.log('warn', 'Autenticação', 'login: recusado')
+
             message.value =
                 result.message ||
                 "Não foi possível entrar."
@@ -36,9 +50,19 @@ async function login() {
             return
         }
 
+        debugService.log('info', 'Autenticação', 'login: sucesso')
+
         playerService.loadCurrentPlayer()
+        debugService.log('info', 'Autenticação', 'jogador: carregado')
 
         router.push("/")
+        debugService.log('info', 'Autenticação', 'redirecionamento: solicitado')
+    } catch (error) {
+        debugService.log('error', 'Autenticação', 'login: erro inesperado', {
+            errorType: error instanceof Error ? error.name : 'UnknownError'
+        })
+
+        message.value = "Ocorreu um erro ao entrar. Tente novamente."
     } finally {
         loading.value = false
     }
